@@ -1,0 +1,410 @@
+/* =====================
+   FISIKA PINTAR by ArchiBuild - style.css
+   ===================== */
+
+:root {
+  --primary-color: #1a2942;
+  --accent-color: #ffd700;
+  --text-color: #333;
+  --bg-light: #f5f5f5;
+  --white: #ffffff;
+  --transition: all 0.3s ease;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #f5f5f5 0%, #eaeaea 50%, #f5f5f5 100%);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== HEADER ===== */
+.hero-header {
+  text-align: center;
+  padding: 1.5rem 1rem;  /* ← kurangi padding */
+  background: linear-gradient(180deg, #1a2942, #243b63);
+  color: var(--white);
+  position: relative;
+  overflow: visible;     /* ← ganti dari hidden ke visible */
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.hero-header span {
+  color: var(--accent-color);
+}
+.logo-spin {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+  animation: spin 8s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.tagline {
+  font-style: italic;
+  opacity: 0.9;
+  margin-top: 0.5rem;
+}
+
+/* ===== LAYOUT ===== */
+.main-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  flex: 1;
+  max-width: 1200px;
+  margin: 2rem auto;
+  width: 95%;
+  gap: 1.5rem;
+}
+@media (max-width: 768px) {
+  .main-layout { grid-template-columns: 1fr; }
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 1.5rem;
+  text-align: center;
+}
+.sidebar h2 {
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+.sidebar ul {
+  list-style: none;
+  margin-bottom: 1rem;
+}
+.sidebar li {
+  padding: 0.75rem 1rem;
+  margin: 0.25rem 0;
+  border-radius: 10px;
+  background: #f1f3f7;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.sidebar li:hover {
+  background: var(--accent-color);
+  color: var(--primary-color);
+  transform: scale(1.03);
+}
+.btn {
+  border: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn.gold {
+  background: linear-gradient(135deg, #ffd700, #ffb800);
+  color: #1a1a1a;
+}
+.btn.gold:hover {
+  box-shadow: 0 8px 20px rgba(255,215,0,0.4);
+  transform: translateY(-3px);
+}
+.btn.pulse {
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(255,215,0,0); }
+  50% { transform: scale(1.05); box-shadow: 0 0 15px rgba(255,215,0,0.5); }
+}
+
+/* ===== CHATBOX ===== */
+.chatbox {
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  position: relative;
+}
+.chat-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.chat-bubble {
+  max-width: 75%;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  line-height: 1.4;
+  animation: slideIn 0.4s ease;
+}
+.chat-bubble.user {
+  align-self: flex-end;
+  background: #e8edf6;
+  color: var(--primary-color);
+}
+.chat-bubble.bot {
+  align-self: flex-start;
+  background: #1a2942;
+  color: var(--white);
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.chat-controls {
+  display: flex;
+  gap: 0.5rem;
+  border-top: 1px solid #ddd;
+  padding-top: 1rem;
+}
+.chat-controls input {
+  flex: 1;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+}
+.chat-controls .send {
+  background: var(--primary-color);
+  color: var(--white);
+}
+.chat-controls .send:hover {
+  background: var(--accent-color);
+  color: var(--primary-color);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  background: var(--primary-color);
+  color: var(--white);
+  padding: 1rem;
+  font-size: 0.9rem;
+  box-shadow: 0 -3px 10px rgba(0,0,0,0.1);
+}
+
+/* ===== ANIMASI TAMBAHAN ===== */
+.animate-fade {
+  animation: fadeUp 1s ease forwards;
+  opacity: 0;
+}
+.animate-slide {
+  animation: slideLeft 1s ease forwards;
+  opacity: 0;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .chat-bubble { max-width: 90%; }
+  .sidebar { order: 2; }
+  .chatbox { order: 1; }
+}
+/*riwayat cht*/
+#clearChat:hover {
+  background: #ffcccc;
+  color: #800000;
+  transform: translateY(-2px);
+  transition: 0.2s ease;
+}
+.video-section {
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 1rem;
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.video-section h3 {
+  margin-bottom: 0.75rem;
+  color: var(--primary-color);
+}
+
+.video-wrapper iframe {
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.quiz-btn {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: #e8edf6;
+  border: 1px solid #1a2942;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.quiz-btn:hover {
+  background: #1a2942;
+  color: white;
+  transition: 0.2s;
+}
+/* ===== PROFIL SECTION ===== */
+.profil-section {
+  width: 100%;
+  height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f2ff;
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.profil-image {
+  width: 100%;
+  max-width: 400px;   /* lebih kecil */
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Tujuan Pembelajaran */
+#tujuanSection {
+    padding: 25px;
+    background: linear-gradient(135deg, #f0f7ff, #e0f0ff);
+    border-radius: 15px;
+    margin: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    max-width: 900px;
+}
+
+#tujuanSection h3 {
+    color: #1a2942;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+#tujuanSection h4 {
+    text-align: center;
+    color: #2c5aa0;
+    margin-bottom: 20px;
+}
+
+.tujuan-list {
+    line-height: 1.8;
+    font-size: 1.05rem;
+    color: #333;
+}
+
+.tujuan-list li {
+    margin-bottom: 15px;
+    padding-left: 10px;
+}
+
+.tujuan-list li::marker {
+    color: #2c5aa0;
+    font-weight: bold;
+}
+/* Container utama */
+.modul-container {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* Judul */
+.modul-container h3 {
+  margin-bottom: 5px;
+}
+
+.modul-container h4 {
+  margin-bottom: 20px;
+  color: #555;
+}
+
+/* List modul */
+.modul-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Link modul */
+.modul-link {
+  display: block;
+  padding: 12px 15px;
+  text-decoration: none;
+  background: #f5f7fa;
+  border-radius: 8px;
+  color: #333;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: 1px solid #e0e0e0;
+}
+
+/* Hover effect */
+.modul-link:hover {
+  background: #4CAF50;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Tombol */
+.btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #4CAF50;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  background: #45a049;
+}
+
+/* ===== HEADER RAPI - TEKS BENAR-BENAR DI TENGAH ===== */
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* ← ganti dari center */
+  padding: 0 2rem;
+  width: 100%;
+}
+
+.logo-img {
+  width: 150px !important;   /* ← paksa ukuran */
+  height: 150px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+  position: static;
+}
+
+.logo-pojok-kiri {
+  width: 150px !important;   /* ← paksa ukuran */
+  height: 150px !important;
+  object-fit: cover;
+  border-radius: 8px;
+  position: static;
+  flex-shrink: 0;
+}
+
+.center-block {
+  flex: 1;
+  text-align: center;
+  padding: 0 20px;
+}
+

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fisika Pintar by Fitri ⚖️</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero-header animate-fade">
+  <div class="header-top">
+
+    <!-- Logo UPGRIP di KIRI -->
+    <img src="images/Logo.png" alt="Logo UPGRIP" class="logo-img">
+
+    <!-- Teks di TENGAH -->
+    <div class="center-block">
+      <h1>Fisika Pintar <span>by Fitri</span></h1>
+      <div class="divider-line"></div>
+      <p class="tagline">
+        Belajar Hukum Newton I–III dengan cara seru, interaktif, dan mudah dipahami!
+      </p>
+      <p class="info-akademik">
+        <b>Mahasiswa:</b> Fitri Ramadhan<br>
+        <b>Dosen Pembimbing 1:</b> Dr. Lukman Hakim, S.Si., M.Pd<br>
+        <b>Dosen Pembimbing 2:</b> Linda Lia, M.Pd
+      </p>
+    </div>
+
+    <!-- Newton di KANAN -->
+    <img src="images/Logo0.png" alt="Newton" class="logo-pojok-kiri">
+
+  </div>
+</header>
+
+<main class="main-layout animate-fade">
+
+  <!-- SIDEBAR MENU -->
+  <aside class="sidebar animate-slide">
+    <h2>Fitur Pembelajaran</h2>
+    <ul>
+      <li id="menuTujuan">Tujuan Pembelajaran</li>
+      <li id="menuModul">Materi Belajar</li>
+      <li id="menuLKPD">Modul & LKPD</li>
+      <li id="menuVideo">Video Pembelajaran</li>
+      <li id="menuLink">Laboratorium Virtual</li>
+      <li id="menuProfil">Profil Pengembang</li>
+    </ul>
+    <button id="startQuiz" class="btn gold pulse">Mulai Kuis ⚡</button>
+    <button id="clearChat" class="btn"
+      style="margin-top: 0.5rem; background:#e8edf6; color:#1a2942;">
+      🗑️ Hapus Riwayat
+    </button>
+  </aside>
+
+  <!-- CHATBOT AREA -->
+  <section class="chatbox animate-fade">
+    <div id="chatArea" class="chat-area"></div>
+    <div class="chat-controls">
+      <input id="userInput" type="text"
+             placeholder="Tulis pertanyaanmu di sini..." />
+      <button id="sendBtn" class="btn send">Kirim</button>
+    </div>
+  </section>
+
+  <!-- PROFIL -->
+  <section id="profilSection" class="profil-section" style="display:none;">
+    <img src="images/profil.jpeg" alt="Profil Fitri" class="profil-image">
+  </section>
+
+  <!-- VIDEO PEMBELAJARAN -->
+  <section id="videoSection" class="profil-section" style="display:none;">
+    <h3>🎥 Video Pembelajaran by Fitri</h3>
+    <div class="video-wrapper">
+      <video id="localVideo" controls width="100%" height="auto" poster="images/thumbnail.jpg">
+        <source src="images/Video.mp4" type="video/mp4">
+        Browser kamu tidak mendukung pemutaran video.
+      </video>
+    </div>
+  </section>
+
+  <!-- TUJUAN PEMBELAJARAN -->
+  <section id="tujuanSection" class="profil-section" style="display:none;">
+    <div class="tujuan-container">
+      <h3>📌 Tujuan Pembelajaran</h3>
+      <ol class="tujuan-list">
+        <li>Peserta didik mampu menafsirkan konsep inersia berdasarkan Hukum I Newton pada peristiwa benda yang tetap bergerak atau diam.</li>
+        <li>Peserta didik mampu menjelaskan alasan tubuh terdorong ke depan saat mobil direm mendadak berdasarkan prinsip inersia.</li>
+        <li>Peserta didik mampu menjelaskan hubungan antara gaya, massa, dan percepatan pada suatu benda.</li>
+        <li>Peserta didik mampu mengklasifikasikan pasangan gaya aksi dan reaksi berdasarkan Hukum III Newton.</li>
+        <li>Peserta didik mampu membandingkan pengaruh massa terhadap percepatan benda.</li>
+        <li>Peserta didik mampu mengidentifikasi contoh penerapan Hukum Newton dalam kehidupan sehari-hari.</li>
+        <li>Peserta didik mampu mengilustrasikan hubungan antara gaya dan percepatan berdasarkan Hukum II Newton.</li>
+        <li>Peserta didik mampu menganalisis pengaruh gaya terhadap perubahan gerak benda.</li>
+        <li>Peserta didik mampu menjelaskan keterkaitan antara massa benda dan respons terhadap gaya yang diberikan.</li>
+        <li>Peserta didik mampu merangkum konsep hubungan antara gaya, massa, dan percepatan.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- MODUL PEMBELAJARAN -->
+  <section id="modulSection" class="profil-section" style="display:none;">
+    <div class="modul-container">
+      <div class="modul-list">
+        <h3>📄 Materi Hukum Newton</h3>
+        <div style="position: relative; padding-bottom: 75%; height: 0;">
+          <iframe
+            src="Modul/newton_fis1.pdf"
+            style="position: absolute; top:0; left:0; width:100%; height:100%; border:none;">
+          </iframe>
+        </div>
+      </div>
+      <button id="tutupModul" class="btn">Kembali ke Chat</button>
+    </div>
+  </section>
+
+  <!-- LKPD -->
+  <section id="lkpdSection" class="profil-section" style="display:none;">
+    <div class="modul-container">
+      <h3>Modul & LKPD</h3>
+      <h4>Hukum Newton I – III</h4>
+      <div class="modul-list">
+        <button onclick="tampilModul()" class="modul-link">
+          📄 Buka Modul Ajar - Hukum Newton
+        </button>
+        <div id="modulArea" style="display:none; margin-top:15px;">
+          <iframe
+            src="Modul/modul ajar 1 (1).pdf"
+            width="100%"
+            height="700px"
+            style="border:1px solid #ccc;">
+          </iframe>
+        </div>
+      </div>
+      <button id="tutupLKPD" class="btn">Kembali ke Chat</button>
+    </div>
+  </section>
+
+  <!-- LABORATORIUM VIRTUAL -->
+  <section id="linkSection" class="profil-section" style="display:none;">
+    <div class="modul-container">
+      <h3>Laboratorium Virtual</h3>
+      <h4>Hukum Newton</h4>
+      <div class="modul-list">
+        <a href="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_all.html?locale=in"
+           class="modul-link"
+           target="_blank">
+          🔗 Buka Simulasi PhET
+        </a>
+      </div>
+      <button id="tutupLink" class="btn">Kembali ke Chat</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>© 2025 Fisika Pintar by Fitri · Belajar Fisika jadi mudah ⚖️</p>
+</footer>
+
+<script>
+function tampilModul() {
+  document.getElementById('modulArea').style.display = 'block';
+}
+</script>
+<script src="script.js"></script>
+
+</body>
+</html>
